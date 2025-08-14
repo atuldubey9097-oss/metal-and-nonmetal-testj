@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Metals & Non-Metals – Class 10 MCQ Mega Quiz</title>
+<style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h1 { text-align: center; margin-bottom: 5px; }
+    p { text-align: center; margin-top: 0; margin-bottom: 20px; }
+    .question { margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    .options label { display: block; margin-left: 20px; cursor: pointer; }
+    .result { font-weight: bold; margin-top: 20px; font-size: 18px; text-align: center; }
+    #review { margin-top: 30px; }
+    #review h2 { text-align: center; }
+    #review ol { padding-left: 20px; }
+    #review li { margin-bottom: 15px; }
+</style>
+</head>
+<body>
+
+<h1>📝 Metals & Non-Metals – Class 10 MCQ Mega Quiz</h1>
+<p><b>Full Marks:</b> 50 | <b>Time:</b> 60 minutes | <b>Designed by:</b> Dubey Sir</p>
+<hr>
+
+<div id="quiz"></div>
+
+<button onclick="submitQuiz()">Submit Test</button>
+<div class="result" id="result"></div>
+
+<div id="review" style="display:none;">
+  <h2>Answer Key & Explanations</h2>
+</div>
+
+<script>
+const questions = [
+{q:"A metal used in making filaments for electric bulbs must have:",options:["High melting point and low resistivity","Low melting point and high resistivity","High melting point and high resistivity","Low melting point and low resistivity"],answer:0,exp:"Tungsten is used because it has a very high melting point and low resistivity."},
+{q:"Which of the following is not always true for metals?",options:["They are lustrous","They conduct heat","They are hard","They are ductile"],answer:2,exp:"Some metals like sodium and potassium are soft, so hardness is not always true."},
+{q:"Which non-metal can exist in different physical forms having very different properties?",options:["Carbon","Nitrogen","Sulphur","Oxygen"],answer:0,exp:"Carbon shows allotropy — diamond, graphite, fullerenes with very different properties."},
+{q:"Which group contains only metals that float on water?",options:["Sodium, Potassium, Lithium","Sodium, Magnesium, Aluminium","Potassium, Calcium, Sodium","Lithium, Sodium, Calcium"],answer:0,exp:"Alkali metals (Li, Na, K) have densities lower than water and float."},
+{q:"Graphite is considered an exception among non-metals because:",options:["It is transparent","It is a conductor of electricity","It has high density","It is soluble in water"],answer:1,exp:"Graphite conducts electricity because of delocalised electrons in its layers."},
+{q:"Which of the following metals is soft enough to cut with a knife?",options:["Sodium","Iron","Copper","Aluminium"],answer:0,exp:"Sodium and other alkali metals are soft and can be cut with a knife."},
+{q:"Which property best explains why metals are good conductors of electricity?",options:["Malleability","Presence of free electrons","High density","Sonority"],answer:1,exp:"Free electrons move easily in metals, conducting electricity."},
+{q:"The luster of metals is due to:",options:["Reflection of light by free electrons","Absorption of light","Scattering of light","Presence of ions"],answer:0,exp:"Free electrons reflect light, giving metals their shine."},
+{q:"Metals generally have high melting points except:",options:["Mercury","Iron","Copper","Aluminium"],answer:0,exp:"Mercury is liquid at room temperature and has very low melting point."},
+{q:"Which non-metal is known to be the hardest natural substance?",options:["Graphite","Diamond","Sulphur","Phosphorous"],answer:1,exp:"Diamond (allotrope of carbon) is the hardest naturally occurring substance."},
+{q:"A metal 'X' reacts with cold water giving bubbles of hydrogen and producing a colourless solution. Which could 'X' be?",options:["Iron","Aluminium","Sodium","Magnesium"],answer:2,exp:"Sodium reacts violently with cold water to form sodium hydroxide and hydrogen."},
+{q:"Which reaction will NOT take place?",options:["Copper + Silver nitrate → Copper nitrate + Silver","Zinc + Copper sulphate → Zinc sulphate + Copper","Iron + Zinc sulphate → No reaction","Magnesium + Hydrochloric acid → Magnesium chloride + Hydrogen"],answer:2,exp:"Iron is less reactive than zinc, so it cannot displace zinc from its salt."},
+{q:"Which of the following metal oxides is amphoteric?",options:["MgO","Al₂O₃","Na₂O","CaO"],answer:1,exp:"Aluminium oxide reacts with both acids and bases — it is amphoteric."},
+{q:"Gas released when zinc reacts with dilute sulphuric acid:",options:["Oxygen","Hydrogen","Carbon dioxide","Sulphur dioxide"],answer:1,exp:"Zinc reacts with dilute H₂SO₄ to produce hydrogen gas."},
+{q:"In the thermite reaction, iron(III) oxide is reduced by aluminium because:",options:["Aluminium is cheaper","Aluminium is more reactive","Iron is a better conductor","Iron resists corrosion"],answer:1,exp:"Aluminium is highly reactive and displaces iron from Fe₂O₃."},
+{q:"Which metal forms an oxide layer that protects it from further corrosion?",options:["Iron","Aluminium","Copper","Zinc"],answer:1,exp:"Aluminium forms a protective oxide coating that prevents further corrosion."},
+{q:"The reddish-brown coating that forms on copper when exposed to air is:",options:["Copper oxide","Copper carbonate","Copper chloride","Copper sulphate"],answer:1,exp:"It is basic copper carbonate due to reaction with CO₂ and moisture."},
+{q:"Metal which does not react with water or dilute acids easily is:",options:["Zinc","Iron","Copper","Magnesium"],answer:2,exp:"Copper is less reactive and does not readily react with water or dilute acids."},
+{q:"The process of converting an ore into a metal is called:",options:["Smelting","Metallurgy","Refining","Alloying"],answer:1,exp:"Metallurgy covers all processes from ore extraction to metal production."},
+{q:"Which of the following metals displaces hydrogen from dilute acids?",options:["Iron","Aluminium","Copper","Lead"],answer:0,exp:"Iron is above hydrogen in the reactivity series; copper is not."},
+{q:"Which is the most suitable metal for making aircraft bodies?",options:["Magnesium – light but fragile","Aluminium – light and corrosion-resistant","Iron – strong but heavy","Copper – good conductor"],answer:1,exp:"Aluminium is light, strong, and resistant to corrosion — ideal for aircraft."},
+{q:"Metal used in galvanisation of iron:",options:["Tin","Aluminium","Zinc","Nickel"],answer:2,exp:"Zinc coating protects iron from rusting — galvanisation."},
+{q:"Stainless steel does NOT rust because it contains:",options:["Zinc","Chromium","Carbon","Nickel only"],answer:1,exp:"Chromium forms a thin oxide layer preventing rust formation."},
+{q:"Main reason gold and platinum are used in jewellery:",options:["They are cheap","They are very hard","They do not tarnish easily","They are magnetic"],answer:2,exp:"They resist corrosion and oxidation, maintaining shine."},
+{q:"Non-metal used in making matchstick heads:",options:["Phosphorus","Sulphur","Bromine","Iodine"],answer:0,exp:"Red phosphorus is used in matchstick heads for ignition."},
+{q:"Which metal is used in electrical wiring because of its high conductivity and ductility?",options:["Copper","Aluminium","Gold","Silver"],answer:0,exp:"Copper is an excellent conductor and ductile, ideal for wiring."},
+{q:"Which metal is used in thermometers?",options:["Gallium","Mercury","Lead","Aluminium"],answer:1,exp:"Mercury expands uniformly with temperature — used in thermometers."},
+{q:"The metal used to coat iron to prevent rusting is:",options:["Zinc","Aluminium","Silver","Tin"],answer:0,exp:"Zinc coating by galvanisation protects iron from rust."},
+{q:"Which non-metal is essential for respiration?",options:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],answer:0,exp:"Oxygen is needed by living beings for cellular respiration."},
+{q:"Which of these metals is commonly used in making coins?",options:["Silver","Copper","Aluminium","Zinc"],answer:1,exp:"Copper and its alloys are used for coins."},
+{q:"Electrolytic reduction is necessary for extraction of:",options:["Sodium","Iron","Zinc","Copper"],answer:0,exp:"Highly reactive metals like sodium require electrolysis of molten salts."},
+{q:"The ore haematite is concentrated by:",options:["Froth flotation","Magnetic separation","Leaching","Handpicking"],answer:1,exp:"Haematite (iron ore) is magnetic — separated using magnetic separation."},
+{q:"Bauxite is processed to alumina by:",options:["Roasting, then electrolysis","Calcination, then electrolysis","Smelting, then refining","Only carbon reduction"],answer:1,exp:"Bauxite is calcined to remove water/CO₂, then electrolysed to aluminium."},
+{q:"Zinc carbonate ore is called:",options:["Calamine","Galena","Cinnabar","Bauxite"],answer:0,exp:"Calamine (ZnCO₃) is an ore of zinc."},
+{q:"In Froth flotation, the froth is stabilised by:",options:["Pine oil","Sodium hydroxide","Water","Acid"],answer:0,exp:"Pine oil acts as froth stabiliser in ore concentration."},
+{q:"Which of the following is a reducing agent used in the extraction of metals?",options:["Carbon","Oxygen","Nitrogen","Sulphur"],answer:0,exp:"Carbon is a common reducing agent in metallurgical processes."},
+{q:"Which metal is obtained by heating its ore with carbon in a blast furnace?",options:["Aluminium","Copper","Iron","Sodium"],answer:2,exp:"Iron is extracted in a blast furnace by reducing Fe₂O₃ with carbon."},
+{q:"The process of removing impurities from metal is called:",options:["Smelting","Refining","Roasting","Calcination"],answer:1,exp:"Refining improves purity after extraction."},
+{q:"Which metal is extracted by the Hall-Héroult process?",options:["Iron","Copper","Aluminium","Zinc"],answer:2,exp:"Hall-Héroult process electrolytically extracts aluminium from alumina."},
+{q:"Which of these ores is a sulphide ore?",options:["Galena","Bauxite","Calamine","Haematite"],answer:0,exp:"Galena (PbS) is a sulphide ore of lead."},
+{q:"Rusting of iron will be fastest in:",options:["Dry air","Pure oxygen","Moist air with salts","Distilled water"],answer:2,exp:"Salt water accelerates rusting due to increased conductivity."},
+{q:"Metal that forms a green coating in moist air:",options:["Lead","Copper","Aluminium","Zinc"],answer:1,exp:"Copper forms basic copper carbonate (green patina) in moist air."},
+{q:"Aqua regia is used for dissolving:",options:["Only silver","Gold and platinum","All metals","Sodium and potassium"],answer:1,exp:"Aqua regia dissolves noble metals like gold and platinum."},
+{q:"Best conductor of electricity:",options:["Copper","Silver","Aluminium","Gold"],answer:1,exp:"Silver is the best conductor of electricity among metals."},
+{q:"Gas that turns lime water milky:",options:["Hydrogen","Oxygen","Carbon dioxide","Sulphur dioxide"],answer:2,exp:"CO₂ reacts with lime water to form insoluble CaCO₃ (milky)." },
+{q:"Which metal is the lightest among the following?",options:["Aluminium","Sodium","Lithium","Magnesium"],answer:2,exp:"Lithium is the lightest metal with density 0.53 g/cm³."},
+{q:"Which non-metal exists as a diatomic molecule naturally?",options:["Sulphur","Phosphorous","Oxygen","Carbon"],answer:2,exp:"Oxygen exists as O₂ in nature."},
+{q:"Which metal has a density less than water?",options:["Iron","Sodium","Copper","Nickel"],answer:1,exp:"Sodium's density is lower than water (~0.97 g/cm³)."},
+{q:"Metal used in making mirrors due to its reflectivity:",options:["Iron","Aluminium","Silver","Tin"],answer:2,exp:"Silver has the highest reflectivity of visible light."},
+{q:"Which of the following is NOT a metalloid?",options:["Boron","Silicon","Arsenic","Sulphur"],answer:3,exp:"Sulphur is a non-metal, not a metalloid."}
+];
+
+function loadQuiz(){
+    const quizDiv = document.getElementById("quiz");
+    questions.forEach((item,index)=>{
+        let qBlock = document.createElement("div");
+        qBlock.className = "question";
+        qBlock.innerHTML = `<b>Q${index+1}:</b> ${item.q}`;
+        let opts = document.createElement("div");
+        opts.className = "options";
+        item.options.forEach((opt,i)=>{
+            opts.innerHTML += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        qBlock.appendChild(opts);
+        quizDiv.appendChild(qBlock);
+    });
+}
+
+function submitQuiz(){
+    let score = 0;
+    let reviewHTML = "<ol>";
+    questions.forEach((item,index)=>{
+        const radios = document.getElementsByName("q"+index);
+        let selected = -1;
+        for(let r of radios){
+            if(r.checked){ selected = parseInt(r.value); break; }
+        }
+        if(selected === item.answer){
+            score++;
+        }
+        reviewHTML += `<li><b>${item.q}</b><br>
+        <b>Correct Answer:</b> <span style="color:green;">${item.options[item.answer]}</span><br>
+        <b>Explanation:</b> ${item.exp}</li><br>`;
+    });
+    reviewHTML += "</ol>";
+    document.getElementById("result").innerText = `Your Score: ${score} / ${questions.length}`;
+    const reviewDiv = document.getElementById("review");
+    reviewDiv.innerHTML = "<h2>Answer Key & Explanations</h2>" + reviewHTML;
+    reviewDiv.style.display = "block";
+}
+
+window.onload = loadQuiz;
+</script>
+
+</body>
+</html>
